@@ -22,11 +22,11 @@ NCHS released the raw 80 Hz accelerometer data as public-use files, organized by
 
 ### GGIR processing
 
-The NCI team downloaded the NHANES 2011–2014 public-use raw accelerometry files and processed them with GGIR version 3.0.0. Sleep was detected with the HDCZA algorithm (van Hees et al.), which identifies the sleep period time (SPT) window from accelerometer data without a sleep diary, and classifies sustained inactivity bouts within that window as sleep. GGIR part 4 produces night-level sleep estimates, such as sleep onset, wake time, SPT window duration, sleep duration, and wake after sleep onset. GGIR part 5 combines the part 4 sleep windows with the activity data to describe sleep and waking behavior across each day. GGIR saves the results of each part as "milestone" data in the `meta` folder (`ms4.out`, `ms5.out`). It can also save the epoch-level time series behind part 5 (`ms5.outraw`).
+The NCI team downloaded the NHANES 2011–2014 public-use raw accelerometry files and processed them with GGIR version 3.0.0. Sleep was detected with the HDCZA algorithm (van Hees et al.), which identifies the sleep period time (SPT) window from accelerometer data without a sleep diary, and classifies sustained inactivity bouts within that window as sleep. GGIR part 4 produces night-level sleep estimates, such as sleep onset, wake time, SPT window duration, sleep duration, and wake after sleep onset. GGIR part 5 combines the part 4 sleep windows with the activity data to describe sleep and waking behavior across each day. GGIR saves the results of each part as "milestone" data in the `meta` folder (`ms4.out`, `ms5.out`). It can also save the epoch-level time series behind part 5 (`meta/ms5.outraw`), which are provided in this dataset in the `epochs` folder.
 
 The analytic sample in Freeman et al. (2026) included 13,656 participants aged 3–80 years. Exclusions included, for example, days with fewer than 16 hours of recorded acceleration, non-wear during the sleep period, and days whose sleep window was not properly defined in GGIR part 5. **The GGIR outputs shared here are the full results of the run and do not have these analytic exclusions applied.** Users should apply their own inclusion criteria or the published ones. GGIR's own "cleaned" part 4 files exclude nights according to the GGIR settings used in the run, but this exclusion is not the same as the paper's analytic sample.
 
-For the full GGIR parameter settings, exclusion flowchart, and derived-metric definitions, see the Supplementary Methods of [Freeman et al. (2026)](https://doi.org/10.1016/j.sleh.2025.10.008) and the documentation file in the [DataLumos deposit](https://www.datalumos.org/datalumos/project/240826/version/V3/view).
+The full set of GGIR parameter values used in the run is in [config.csv](:files_path:/nhanes-freeman-2026/config.csv). For the exclusion flowchart and derived-metric definitions, see the Supplementary Methods of [Freeman et al. (2026)](https://doi.org/10.1016/j.sleh.2025.10.008) and the documentation file in the [DataLumos deposit](https://www.datalumos.org/datalumos/project/240826/version/V3/view).
 
 ### NHANES demographic data
 
@@ -34,7 +34,7 @@ NHANES demographic data were downloaded from the public-use Demographic Variable
 
 ## Data de-identification
 
-NHANES public-use data are released by NCHS after disclosure review. No additional identifiers are present in the GGIR outputs; all personally identifiable information (PII) was removed from the data files by the NSRR team.
+These data are derived from NHANES public-use files, which NCHS releases after disclosure review. No identifiers other than the NHANES respondent sequence number (`SEQN`) are included.
 
 ## Data overview
 
@@ -46,7 +46,7 @@ The dataset files are organized into four folders.
 
 **[/nhanes-documentation](:files_path:/nhanes-documentation)** <br/> Notes on using the NHANES complex survey design with these data.
 
-**[/nhanes-freeman-2026](:files_path:/nhanes-freeman-2026)** <br/> The GGIR output archive from the NCI processing described in Freeman et al. (2026).
+**[/nhanes-freeman-2026](:files_path:/nhanes-freeman-2026)** <br/> The GGIR output archive from the NCI processing described in Freeman et al. (2026), plus the four GGIR part 4 sleep summary files and the GGIR configuration file as separate downloads.
 
 ### Covariate datasets (/datasets)
 
@@ -72,7 +72,17 @@ The history of the covariate datasets and data dictionary files has been tracked
 
 ### GGIR outputs (/nhanes-freeman-2026)
 
-The archive **nhanes-freeman-2026-ggir-output.zip** (about 7.8 GB) contains the results of the NCI GGIR v3.0.0 run on NHANES 2011–2014. File names, folder structure, and column definitions follow GGIR conventions. See the [GGIR output documentation](https://wadpac.github.io/GGIR/) for a description of each file and column.
+**Getting started:** most sleep analyses only need the GGIR part 4 summary files. These four CSV files are posted on their own in this folder, along with the GGIR configuration file, so you don't have to download the full archive (about 7.8 GB) to use them. Download the archive only if you need the GGIR milestone data or the epoch-level time series. Reading the milestone data requires R, and the GGIR package is recommended.
+
+| **File** | **Description** |
+|---|---|
+| **part4_nightsummary_sleep_cleaned.csv** | Night-level sleep summary, after GGIR cleaning |
+| **part4_summary_sleep_cleaned.csv** | Person-level sleep summary, after GGIR cleaning |
+| **part4_nightsummary_sleep_full.csv** | Night-level sleep summary for all nights, before GGIR cleaning |
+| **part4_summary_sleep_full.csv** | Person-level sleep summary based on all nights, before GGIR cleaning |
+| **config.csv** | GGIR configuration file listing every parameter value used in the run. It can be used to check or reproduce the processing. |
+
+The archive **nhanes-freeman-2026-ggir-output.zip** (about 7.8 GB) contains the full results of the NCI GGIR v3.0.0 run on NHANES 2011–2014, including copies of the four part 4 files listed above. File names, folder structure, and column definitions follow GGIR conventions. See the [GGIR output documentation](https://wadpac.github.io/GGIR/) for a description of each file and column.
 
 | **Folder / file** | **Description** |
 |---|---|
@@ -80,11 +90,12 @@ The archive **nhanes-freeman-2026-ggir-output.zip** (about 7.8 GB) contains the 
 | `part4_summary_sleep_cleaned.csv` | One row per participant: averages of the cleaned night-level measures, overall and by weekday/weekend |
 | `QC/part4_nightsummary_sleep_full.csv` | Night-level sleep summary for all nights, before GGIR cleaning, with data quality columns |
 | `QC/part4_summary_sleep_full.csv` | Person-level sleep summary based on all nights, before GGIR cleaning |
+| `config.csv` | GGIR configuration file with every parameter value used in the run (also posted separately) |
 | `meta/ms4.out/` | GGIR part 4 milestone data (R data files, one per participant). These can be used to regenerate part 4 reports with different settings in GGIR. |
 | `meta/ms5.out/` | GGIR part 5 milestone data (R data files, one per participant). These contain day-level sleep and time-use results for each combination of GGIR thresholds and day definitions. |
-| `epochs/` | Epoch-level time series exported by GGIR part 5 (`ms5.outraw`), one file per participant. Each epoch carries an acceleration value, SPT window and sleep classification, behavioral class, and valid/invalid status. |
+| `epochs/` | GGIR part 5 epoch-level time series (originally `meta/ms5.outraw`), one file per participant. Each epoch carries an acceleration value, SPT window and sleep classification, behavioral class, and valid/invalid status. |
 
-The part 4 CSV reports are the simplest starting point for most sleep analyses. The `meta` and `epochs` folders are mainly useful to researchers who want to re-run GGIR reporting steps or derive new measures from epoch-level data. Reading the milestone files requires R, and the GGIR package is recommended.
+The `meta` and `epochs` folders are mainly useful to researchers who want to re-run GGIR reporting steps or derive new measures from epoch-level data.
 
 Participant identifiers in the GGIR outputs correspond to the NHANES respondent sequence number (`SEQN`). They can be joined to the NSRR covariate datasets, to the NHANES demographic file, and to any other NHANES 2011–2014 public-use file.
 
@@ -95,6 +106,8 @@ The raw 80 Hz accelerometer data and the NHANES minute/hour/day summary files ar
 ## Access and usage restrictions
 
 The NSRR NHANES Accelerometry dataset is available for both non-commercial and commercial use.
+
+Because these data are derived from NHANES public-use files, users must also comply with the [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html). In particular, users may use the data for statistical reporting and analysis only, and must make no attempt to learn the identity of any participant.
 
 ## Citation and acknowledgements
 
