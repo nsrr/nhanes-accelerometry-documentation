@@ -8,7 +8,7 @@ Investigators at the National Cancer Institute (NCI) processed the NHANES 2011�
 
 A day-level summary of those results was deposited on [DataLumos as "NHANES 2011-2014 Sleep Data"](https://www.datalumos.org/datalumos/project/240826/version/V3/view) (doi: 10.3886/E240826V3).
 
-In collaboration with the study team, the National Sleep Research Resource (NSRR) is sharing the **NSRR NHANES Accelerometry** dataset. It contains the full GGIR results from that run: part 4 sleep summaries, the GGIR part 4 and part 5 milestone data, and epoch-level part 5 time series. NSRR is also providing mirrored NHANES demographic data and an NSRR data dictionary. The goal is to give researchers epoch-, night-, and person-level outputs that they can build on, re-analyze, or link to other NHANES components without downloading and reprocessing the raw 80 Hz data. NSRR plans additional exploration and processing of the NHANES accelerometry data in the future; updates will be noted in the changelog below.
+In collaboration with the study team, the National Sleep Research Resource (NSRR) is sharing the **NSRR NHANES Sleep Data** dataset. It contains the full GGIR results from that run: part 4 sleep summaries, the GGIR part 4 and part 5 milestone data, and epoch-level part 5 time series. NSRR is also providing mirrored NHANES demographic data and an NSRR data dictionary. The goal is to give researchers epoch-, night-, and person-level outputs that they can build on, re-analyze, or link to other NHANES components without downloading and reprocessing the raw 80 Hz data. NSRR plans additional exploration and processing of the NHANES accelerometry data in the future; updates will be noted in the changelog below.
 
 The National Sleep Research Resource is grateful to the NCI investigators for sharing these data.
 
@@ -105,7 +105,7 @@ The raw 80 Hz accelerometer data and the NHANES minute/hour/day summary files ar
 
 ## Access and usage restrictions
 
-The NSRR NHANES Accelerometry dataset is available for both non-commercial and commercial use.
+The NSRR NHANES Sleep Data dataset is available for both non-commercial and commercial use.
 
 Because these data are derived from NHANES public-use files, users must also comply with the [NCHS Data User Agreement](https://www.cdc.gov/nchs/policy/data-user-agreement.html). In particular, users may use the data for statistical reporting and analysis only, and must make no attempt to learn the identity of any participant.
 
@@ -129,7 +129,7 @@ Users must include the following text in any Acknowledgements section:
 
 ### December 2026
 
-- Share NSRR NHANES Accelerometry dataset version 0.1.0, including NSRR covariate and harmonized datasets, GGIR v3.0.0 outputs (part 4 summaries, part 4/5 milestone data, part 5 epoch-level time series) and NHANES 2011–2014 demographic data
+- Share NSRR NHANES Sleep Data dataset version 0.1.0, including NSRR covariate and harmonized datasets, GGIR v3.0.0 outputs (part 4 summaries, part 4/5 milestone data, part 5 epoch-level time series) and NHANES 2011–2014 demographic data
 
 ## References
 
@@ -138,5 +138,5 @@ Users must include the following text in any Acknowledgements section:
 - NHANES 2011–2012 Physical Activity Monitor documentation: <https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/PAXMIN_G.htm>
 - NHANES 2013–2014 Physical Activity Monitor documentation: <https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/PAXMIN_H.htm>
 - GGIR on CRAN: <https://cran.r-project.org/package=GGIR>
-- NSRR NHANES Accelerometry GitHub Documentation: <https://github.com/nsrr/nhanes-accelerometry-documentation>
-- NSRR NHANES Accelerometry GitHub Data Dictionary: <https://github.com/nsrr/nhanes-accelerometry-data-dictionary>
+- NSRR NHANES Sleep Data GitHub Documentation: <https://github.com/nsrr/nhanes-sleep-data-documentation>
+- NSRR NHANES Sleep Data GitHub Data Dictionary: <https://github.com/nsrr/nhanes-accelerometry-data-dictionary>
