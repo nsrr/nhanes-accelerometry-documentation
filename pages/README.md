@@ -139,4 +139,4 @@ Users must include the following text in any Acknowledgements section:
 - NHANES 2013–2014 Physical Activity Monitor documentation: <https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/PAXMIN_H.htm>
 - GGIR on CRAN: <https://cran.r-project.org/package=GGIR>
 - NSRR NHANES Sleep Data GitHub Documentation: <https://github.com/nsrr/nhanes-sleep-data-documentation>
-- NSRR NHANES Sleep Data GitHub Data Dictionary: <https://github.com/nsrr/nhanes-accelerometry-data-dictionary>
+- NSRR NHANES Sleep Data GitHub Data Dictionary: <https://github.com/nsrr/nhanes-sleep-data-data-dictionary>
